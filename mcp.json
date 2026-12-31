@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "haross-agent-oracles": {
+      "url": "https://haross-agent-oracles.prism-forge.workers.dev/mcp"
+    }
+  }
+}

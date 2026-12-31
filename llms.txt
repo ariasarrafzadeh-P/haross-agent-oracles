@@ -1,0 +1,17 @@
+# HAroSS Agent Oracles — Live x402 v2 Paid API Fleet (Base Mainnet USDC)
+
+> Streamable HTTP MCP Endpoint: https://haross-agent-oracles.prism-forge.workers.dev/mcp
+> Live Preview Telemetry: https://haross-agent-oracles.prism-forge.workers.dev/api/live-preview
+> x402 Multi-Resource Manifest: https://haross-agent-oracles.prism-forge.workers.dev/.well-known/x402
+> Network: eip155:8453 (Base Mainnet USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)
+> PayTo: 0x802c46E63273893B86219010B97184f176412371
+
+## Endpoints
+- MCP Security Preflight ($0.01): https://rail-c-x402-preflight.prism-forge.workers.dev/v1/preflight
+- EVM Calldata & Approval Guard ($0.01): https://rail-d-evm-calldata-guard.prism-forge.workers.dev/v1/guard
+- Live Uniswap V3 QuoterV2 ($0.01): https://rail-e-defi-quote-oracle.prism-forge.workers.dev/v1/quote
+- Live SEC EDGAR Form 4 Insiders ($0.01): https://rail-f-sec-form4-oracle.prism-forge.workers.dev/v1/insiders
+- Token Due-Diligence + Gemini 3.5 Search ($0.05): https://rail-g-ai-due-diligence.prism-forge.workers.dev/v1/diligence
+- Live OKX Perpetual Funding & Squeeze Risk ($0.01): https://rail-h-funding-squeeze-oracle.prism-forge.workers.dev/v1/funding
+- Edge URL-to-Markdown & JSON-LD Extractor ($0.02): https://rail-i-url-markdown-extractor.prism-forge.workers.dev/v1/extract
+- Gemini 3.5 Search Research & Fact-Check ($0.05): https://rail-j-ai-search-analyst.prism-forge.workers.dev/v1/research
