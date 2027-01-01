@@ -1,0 +1,221 @@
+[
+  {
+    "name": "mcp_security_preflight",
+    "description": "[x402 $0.01 Base USDC] Static security preflight audit for MCP servers, skills, tool definitions, and agent prompts before execution.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Tool or server name"
+        },
+        "manifest": {
+          "type": "object",
+          "description": "Optional MCP tool schema or manifest JSON"
+        },
+        "code": {
+          "type": "string",
+          "description": "Optional source snippet or prompt instructions to audit"
+        },
+        "_payment_signature": {
+          "type": "string",
+          "description": "Optional x402 v2 base64 PAYMENT-SIGNATURE header for immediate paid execution"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "endpoint": "https://rail-c-x402-preflight.prism-forge.workers.dev/v1/preflight",
+    "priceUsdc": "0.01"
+  },
+  {
+    "name": "evm_calldata_guard",
+    "description": "[x402 $0.01 Base USDC] Decodes EVM calldata and flags unlimited ERC-20 approvals, Permit2 traps, setApprovalForAll drainers, and malicious selectors before signing.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "calldata": {
+          "type": "string",
+          "description": "0x-prefixed hex calldata to inspect"
+        },
+        "to": {
+          "type": "string",
+          "description": "Optional target contract address"
+        },
+        "chain_id": {
+          "type": "integer",
+          "description": "Optional EVM chain ID (default 8453)"
+        },
+        "_payment_signature": {
+          "type": "string",
+          "description": "Optional x402 v2 base64 PAYMENT-SIGNATURE header for immediate paid execution"
+        }
+      },
+      "required": [
+        "calldata"
+      ]
+    },
+    "endpoint": "https://rail-d-evm-calldata-guard.prism-forge.workers.dev/v1/guard",
+    "priceUsdc": "0.01"
+  },
+  {
+    "name": "uniswap_v3_quote",
+    "description": "[x402 $0.01 Base USDC] Queries Ethereum Mainnet Uniswap V3 QuoterV2 RPC live across fee tiers for executable on-chain swap quotes and slippage checks.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "token_in": {
+          "type": "string",
+          "description": "Input ERC-20 address or symbol (WETH, USDC, WBTC)"
+        },
+        "token_out": {
+          "type": "string",
+          "description": "Output ERC-20 address or symbol"
+        },
+        "amount_in": {
+          "type": "string",
+          "description": "Human or raw amount in"
+        },
+        "fee_tier": {
+          "type": "integer",
+          "description": "Optional pool fee tier (500, 3000, 10000)"
+        },
+        "_payment_signature": {
+          "type": "string",
+          "description": "Optional x402 v2 base64 PAYMENT-SIGNATURE header for immediate paid execution"
+        }
+      },
+      "required": [
+        "token_in",
+        "token_out",
+        "amount_in"
+      ]
+    },
+    "endpoint": "https://rail-e-defi-quote-oracle.prism-forge.workers.dev/v1/quote",
+    "priceUsdc": "0.01"
+  },
+  {
+    "name": "sec_form4_insiders",
+    "description": "[x402 $0.01 Base USDC] Fetches live SEC EDGAR Form 4 XML filings and filters verified open-market insider buys (Code P) with share counts, prices, and executive titles.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "description": "Optional US stock ticker (e.g. NVDA, AAPL) or omit for latest market-wide Form 4 feed"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Max filings to scan (default 15)"
+        },
+        "_payment_signature": {
+          "type": "string",
+          "description": "Optional x402 v2 base64 PAYMENT-SIGNATURE header for immediate paid execution"
+        }
+      }
+    },
+    "endpoint": "https://rail-f-sec-form4-oracle.prism-forge.workers.dev/v1/insiders",
+    "priceUsdc": "0.01"
+  },
+  {
+    "name": "token_due_diligence",
+    "description": "[x402 $0.05 Base USDC] Live DexScreener liquidity, FDV/liq ratio, honeypot buy/sell imbalance, pool age + Google-Search-Grounded Gemini 3.5 Flash adversarial risk verdict.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Token contract address (0x... or Solana mint) or symbol"
+        },
+        "_payment_signature": {
+          "type": "string",
+          "description": "Optional x402 v2 base64 PAYMENT-SIGNATURE header for immediate paid execution"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "endpoint": "https://rail-g-ai-due-diligence.prism-forge.workers.dev/v1/diligence",
+    "priceUsdc": "0.05"
+  },
+  {
+    "name": "perp_funding_squeeze",
+    "description": "[x402 $0.01 Base USDC] Live OKX perpetual swap 8h funding rate, annualized APR carry, open interest USD, mark/index basis bps, and long/short crowding squeeze score.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "description": "Asset ticker or perp ID (e.g. BTC, ETH, SOL, BTC-USDT-SWAP)"
+        },
+        "_payment_signature": {
+          "type": "string",
+          "description": "Optional x402 v2 base64 PAYMENT-SIGNATURE header for immediate paid execution"
+        }
+      },
+      "required": [
+        "symbol"
+      ]
+    },
+    "endpoint": "https://rail-h-funding-squeeze-oracle.prism-forge.workers.dev/v1/funding",
+    "priceUsdc": "0.01"
+  },
+  {
+    "name": "url_markdown_extract",
+    "description": "[x402 $0.02 Base USDC] SSRF-safe edge fetcher that converts any public webpage into clean agent-ready Markdown plus OpenGraph metadata, JSON-LD blocks, and outbound links.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "Public HTTP(S) URL to fetch and extract"
+        },
+        "max_chars": {
+          "type": "integer",
+          "description": "Optional max markdown chars (500-32000)"
+        },
+        "_payment_signature": {
+          "type": "string",
+          "description": "Optional x402 v2 base64 PAYMENT-SIGNATURE header for immediate paid execution"
+        }
+      },
+      "required": [
+        "url"
+      ]
+    },
+    "endpoint": "https://rail-i-url-markdown-extractor.prism-forge.workers.dev/v1/extract",
+    "priceUsdc": "0.02"
+  },
+  {
+    "name": "ai_grounded_research",
+    "description": "[x402 $0.05 Base USDC] Live Google-Search-Grounded Gemini 3.5 Flash deep research & adversarial fact-checking with verified web citations and search queries used.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Research question or claim to fact-check against live web search"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "research",
+            "factcheck"
+          ],
+          "description": "research (default) or factcheck"
+        },
+        "_payment_signature": {
+          "type": "string",
+          "description": "Optional x402 v2 base64 PAYMENT-SIGNATURE header for immediate paid execution"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "endpoint": "https://rail-j-ai-search-analyst.prism-forge.workers.dev/v1/research",
+    "priceUsdc": "0.05"
+  }
+]

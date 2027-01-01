@@ -1,4 +1,46 @@
-# HAroSS Agent Oracles — 8 Live `x402 v2` Paid Agent Oracles + Streamable HTTP MCP Server
+# HAroSS Agent Oracles — Open-Source MCP Server (stdio) + 8 Live x402 v2 Oracles
+
+This repository contains a real, runnable, zero-dependency **Model Context
+Protocol server** (`src/index.js`, Node >= 18) implementing JSON-RPC 2.0 over
+stdio: `initialize`, `ping`, `tools/list`, `tools/call`. It exposes 8 live
+x402 v2 paid oracle tools (Base mainnet USDC) plus a free local
+`oracle_catalog` tool. No API keys, no wallet custody: an unpaid call returns
+the oracle's live HTTP 402 challenge; call again with `_payment_signature`
+(base64 PAYMENT-SIGNATURE header signed by your own wallet) to execute.
+
+## Install & run (local stdio server)
+
+```bash
+git clone https://github.com/ariasarrafzadeh-P/haross-agent-oracles.git
+cd haross-agent-oracles
+npm test        # 5 tests, zero dependencies to install
+npm start       # stdio MCP server on stdin/stdout
+```
+
+MCP client config (Claude Code / Cursor / Windsurf):
+
+```json
+{
+  "mcpServers": {
+    "haross-agent-oracles": {
+      "command": "node",
+      "args": ["/absolute/path/to/haross-agent-oracles/src/index.js"]
+    }
+  }
+}
+```
+
+Docker:
+
+```bash
+docker build -t haross-agent-oracles .
+docker run -i --rm haross-agent-oracles
+```
+
+A hosted Streamable HTTP endpoint with the same 8 tools is also live at
+`https://haross-agent-oracles.prism-forge.workers.dev/mcp`.
+
+---
 
 Zero API keys. Zero subscriptions. Pay-per-call autonomous agent oracles on **Base Mainnet USDC (`eip155:8453`)** via `x402 v2`, registered on **`x402scan.com`** and exposed through a single **Streamable HTTP MCP Server**.
 

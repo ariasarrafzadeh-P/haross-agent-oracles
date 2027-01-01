@@ -1,0 +1,14 @@
+{
+  "name": "haross-agent-oracles",
+  "version": "2.1.0",
+  "description": "Open-source stdio MCP server exposing 8 live x402 v2 paid agent oracles on Base USDC: MCP security preflight, EVM calldata guard, Uniswap V3 quote, SEC Form 4 insiders, token due-diligence, perp funding squeeze, URL markdown extract, AI grounded research.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": { "haross-agent-oracles": "src/index.js" },
+  "scripts": { "start": "node src/index.js", "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "keywords": ["mcp","model-context-protocol","x402","base","usdc","ai-agents","oracle"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/ariasarrafzadeh-P/haross-agent-oracles" },
+  "files": ["src","README.md","LICENSE","Dockerfile","glama.json"]
+}
